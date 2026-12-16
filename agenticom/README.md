@@ -20,12 +20,28 @@ password.
 
 ## Installing
 
-| Client | How |
-|---|---|
-| Claude Code | `/plugin marketplace add <this repository>` then `/plugin install agenticom-specs@webzai-labs` |
-| Claude (web, desktop) | Settings → Connectors → Add custom connector → `https://agenticom.app/mcp` |
-| Cursor | Install from the Cursor marketplace, or add `{"mcpServers": {"agenticom": {"url": "https://agenticom.app/mcp"}}}` to `mcp.json` |
-| ChatGPT | Install the agenticom plugin from the ChatGPT directory |
+Claude Code, from this repository:
+
+```text
+/plugin marketplace add webzai-labs/agent-plugins
+/plugin install agenticom-specs@webzai-labs
+```
+
+Claude on the web or desktop: Settings, Connectors, Add custom connector, `https://agenticom.app/mcp`.
+
+Cursor: install from the Cursor marketplace, or add this server in the user's MCP settings file:
+
+```json
+{
+  "mcpServers": {
+    "agenticom": {
+      "url": "https://agenticom.app/mcp"
+    }
+  }
+}
+```
+
+ChatGPT: install the agenticom plugin from the ChatGPT directory.
 
 Full guide, served by the server itself: <https://agenticom.app/docs/connecting-to-agenticom>.
 

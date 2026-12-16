@@ -1,7 +1,7 @@
 {
   "name": "traileo-feedback",
   "displayName": "Traileo Feedback",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Read and act on traileo feedback: recorded observations about web pages (a defect, a UX or copy note) with the evidence somebody captured: DOM, video, steps, network, console and screenshots.",
   "author": {
     "name": "Amir Gabay",
@@ -18,5 +18,6 @@
     "web",
     "mcp"
   ],
-  "privacyPolicyUrl": "https://traileo.app/privacy"
+  "privacyPolicyUrl": "https://traileo.app/privacy",
+  "icon": "./.claude-plugin/icon.png"
 }
