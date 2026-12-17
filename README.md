@@ -16,14 +16,13 @@ One folder per product. Each folder is ONE plugin that three hosts read, each fr
 
 | File | Read by | What it is |
 |---|---|---|
-| `<product>/.claude-plugin/plugin.json` | Claude Code, Claude's plugin directory | the Claude manifest. `icon` is `./.claude-plugin/icon.png` |
-| `<product>/.claude-plugin/icon.png` | Claude's plugin directory | the listing icon. The only image in a submitted plugin folder: Claude's directory refuses any other image or font from a new plugin |
+| `<product>/.claude-plugin/plugin.json` | Claude Code, Claude's plugin directory | the Claude manifest. traileo and agenticom carry no `icon`: their listing icon is uploaded in the directory portal |
 | `<product>/.mcp.json` | Claude Code | the remote MCP server (`type: http`). No local command |
 | `<product>/.cursor-plugin/plugin.json` | Cursor | the Cursor manifest; the MCP server is declared inline |
 | `chatgpt/<product>/plugin.json` | ChatGPT (and any Agent Plugins host) | the portable manifest; ChatGPT's listing, review test cases and links are under `extensions["com.openai"]` |
 | `chatgpt/<product>/mcp.json` | ChatGPT | the remote MCP server (`type: streamable-http`), OAuth with dynamic client registration. Kept outside `<product>/`: Claude's plugin directory refuses an `mcp.json` with an OAuth block from a non-Verified organization |
 | `<product>/skills/<product>/SKILL.md` | all three | a short onboarding skill: where to start, what to confirm first. It points at the server's own docs rather than copying them |
-| `<product>/assets/logo.png` (`chatgpt/<product>/assets/logo.png` for traileo and agenticom) | Cursor, ChatGPT | square logo (copied from the product's app icons), the same PNG as `.claude-plugin/icon.png`. For traileo and agenticom it lives outside the plugin folder, and their Cursor manifests point at it by its raw GitHub URL |
+| `<product>/assets/logo.png` (`chatgpt/<product>/assets/logo.png` for traileo and agenticom) | Cursor, ChatGPT | square logo (copied from the product's app icons). For traileo and agenticom it lives outside the plugin folder: Claude's directory refuses any image or font in a new plugin from a non-Verified organization, the icon included. Cursor gets it from `.cursor-plugin/marketplace.json` by its raw GitHub URL |
 | `.claude-plugin/marketplace.json`, `.cursor-plugin/marketplace.json` | Claude Code, Cursor | this folder as a marketplace listing both plugins |
 
 Nothing here runs: both servers are remote (`https://traileo.app/mcp`, `https://agenticom.app/mcp`), signed in
@@ -72,7 +71,7 @@ the generic Agent Plugins schema does not allow, OpenAI's own scan is what judge
 Two separate submissions per product, both at **claude.ai → admin settings → Directory** (claude.ai/directory/manage):
 
 - **MCP connector**: server url `https://<product>.app/mcp`, authentication `oauth_dcr`. Asks for: icon
-  (the same square PNG as `.claude-plugin/icon.png`), one-liner (≤200 chars) and description (≤2,000), 1 to 5 categories, documentation url,
+  (the same square PNG as `assets/logo.png`), one-liner (≤200 chars) and description (≤2,000), 1 to 5 categories, documentation url,
   privacy policy url, support contact, the test account, data-handling answers and the acknowledgements.
   Claude's hosted apps sign in with redirect `https://claude.ai/api/mcp/auth_callback`; dynamic registration
   accepts it, nothing to configure.
