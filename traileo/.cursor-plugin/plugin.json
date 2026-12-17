@@ -9,7 +9,7 @@
   },
   "homepage": "https://traileo.app/docs/connect",
   "license": "MIT",
-  "logo": "assets/logo.png",
+  "logo": "https://raw.githubusercontent.com/webzai-labs/agent-plugins/main/chatgpt/traileo/assets/logo.png",
   "keywords": [
     "feedback",
     "bug-reports",

@@ -9,7 +9,7 @@
   },
   "homepage": "https://agenticom.app/docs/connecting-to-agenticom",
   "license": "MIT",
-  "logo": "assets/logo.png",
+  "logo": "https://raw.githubusercontent.com/webzai-labs/agent-plugins/main/chatgpt/agenticom/assets/logo.png",
   "keywords": [
     "planning",
     "specs",
