@@ -20,12 +20,28 @@ to paste a token or a password.
 
 ## Installing
 
-| Client | How |
-|---|---|
-| Claude Code | `/plugin marketplace add <this repository>` then `/plugin install traileo-feedback@webzai-labs` |
-| Claude (web, desktop) | Settings → Connectors → Add custom connector → `https://traileo.app/mcp` |
-| Cursor | Install from the Cursor marketplace, or add `{"mcpServers": {"traileo": {"url": "https://traileo.app/mcp"}}}` to `mcp.json` |
-| ChatGPT | Install the traileo plugin from the ChatGPT directory |
+Claude Code, from this repository:
+
+```text
+/plugin marketplace add webzai-labs/agent-plugins
+/plugin install traileo-feedback@webzai-labs
+```
+
+Claude on the web or desktop: Settings, Connectors, Add custom connector, `https://traileo.app/mcp`.
+
+Cursor: install from the Cursor marketplace, or add this server in the user's MCP settings file:
+
+```json
+{
+  "mcpServers": {
+    "traileo": {
+      "url": "https://traileo.app/mcp"
+    }
+  }
+}
+```
+
+ChatGPT: install the traileo plugin from the ChatGPT directory.
 
 Full guide, served by the server itself: <https://traileo.app/docs/connect>.
 

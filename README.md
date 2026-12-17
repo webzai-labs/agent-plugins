@@ -16,13 +16,14 @@ One folder per product. Each folder is ONE plugin that three hosts read, each fr
 
 | File | Read by | What it is |
 |---|---|---|
-| `<product>/.claude-plugin/plugin.json` | Claude Code, Claude's plugin directory | the Claude manifest |
-| `<product>/.mcp.json` | Claude Code | the remote MCP server (`type: http`) |
+| `<product>/.claude-plugin/plugin.json` | Claude Code, Claude's plugin directory | the Claude manifest. `icon` is `./.claude-plugin/icon.png` |
+| `<product>/.claude-plugin/icon.png` | Claude's plugin directory | the listing icon (a copy of `assets/logo.png`) |
+| `<product>/.mcp.json` | Claude Code | the remote MCP server (`type: http`). No local command |
 | `<product>/.cursor-plugin/plugin.json` | Cursor | the Cursor manifest; the MCP server is declared inline |
 | `<product>/plugin.json` | ChatGPT (and any Agent Plugins host) | the portable manifest; ChatGPT's listing, review test cases and links are under `extensions["com.openai"]` |
 | `<product>/mcp.json` | ChatGPT | the remote MCP server (`type: streamable-http`), OAuth with dynamic client registration |
 | `<product>/skills/<product>/SKILL.md` | all three | a short onboarding skill: where to start, what to confirm first. It points at the server's own docs rather than copying them |
-| `<product>/assets/logo.png` | Cursor, ChatGPT; the Claude portal asks for it as an upload | square logo (copied from the product's app icons) |
+| `<product>/assets/logo.png` | Cursor, ChatGPT | square logo (copied from the product's app icons). Claude's bundle icon is the same PNG at `.claude-plugin/icon.png` |
 | `.claude-plugin/marketplace.json`, `.cursor-plugin/marketplace.json` | Claude Code, Cursor | this folder as a marketplace listing both plugins |
 
 Nothing here runs: both servers are remote (`https://traileo.app/mcp`, `https://agenticom.app/mcp`), signed in
@@ -71,12 +72,14 @@ the generic Agent Plugins schema does not allow, OpenAI's own scan is what judge
 Two separate submissions per product, both at **claude.ai → admin settings → Directory** (claude.ai/directory/manage):
 
 - **MCP connector**: server url `https://<product>.app/mcp`, authentication `oauth_dcr`. Asks for: icon
-  (`assets/logo.png`), one-liner (≤200 chars) and description (≤2,000), 1 to 5 categories, documentation url,
+  (the same square PNG as `.claude-plugin/icon.png`), one-liner (≤200 chars) and description (≤2,000), 1 to 5 categories, documentation url,
   privacy policy url, support contact, the test account, data-handling answers and the acknowledgements.
   Claude's hosted apps sign in with redirect `https://claude.ai/api/mcp/auth_callback`; dynamic registration
   accepts it, nothing to configure.
 - **Plugin bundle**: the public repository, plugin path `traileo` (then `agenticom` as a second submission).
-  Run `claude plugin validate ./<product>` first. Bump `version` in `.claude-plugin/plugin.json` on every update.
+  Submit that product folder, not the repository root: the root also holds the other plugins. The folder
+  may contain only Markdown, text, JSON, YAML, and PNG, JPEG, GIF, WebP, or ICO images. Run
+  `claude plugin validate ./<product>` first. Bump `version` in `.claude-plugin/plugin.json` on every update.
 
 ### 2. Cursor
 
