@@ -1,7 +1,7 @@
 {
   "name": "waymark",
   "displayName": "Waymark",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Search the long-distance walking routes published on Waymark, read a route day by day with the stages, distances and stops its page states, and save a shared trip.",
   "author": {
     "name": "Amir Gabay",

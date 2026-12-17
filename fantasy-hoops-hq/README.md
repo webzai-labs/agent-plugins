@@ -9,7 +9,16 @@ Connects your agent to [Fantasy Hoops HQ](https://fantasyhoopshq.com/), a fantas
 
 ## Signing in
 
-`search_guides`, `get_guide`, `get_players` and `get_schedule` need no account. The league, roster, matchup and trade tools act on your Fantasy Hoops HQ account, so the first one opens Fantasy Hoops HQ's sign-in in your browser (OAuth 2.1 with PKCE). They change only what is saved on Fantasy Hoops HQ, never your ESPN, Yahoo, Sleeper, Fantrax or CBS league. You sign in on the site and approve the client; the token goes straight back to the client. Nobody asks you to paste a token or a password.
+`search_guides`, `get_guide`, `get_players` and `get_schedule` need no account. The league, roster, matchup and trade tools act on your Fantasy Hoops HQ account, so the first one opens Fantasy Hoops HQ's sign-in in your browser (OAuth 2.1 with PKCE). You sign in on the site and approve the client; the token goes straight back to the client. Nobody asks you to paste a token or a password.
+
+## What the tools can change
+
+Eleven tools write to your Fantasy Hoops HQ account. Each one except `add_players` asks you to confirm first.
+
+- `add_players`, `drop_players` and `set_lineup` add players to the saved roster, remove them, and set its lineup slots.
+- `set_league_settings`, `save_opponent`, `remove_opponent` and `set_draft_picks` save or delete the rules, opponents and draft picks of a league you entered by hand.
+- `save_matchup_ranking` and `save_trade_ideas` send a matchup ranking or up to 5 trades to the planner and Trades pages on the site.
+- `save_night_plan` saves the Night plan, and `answer_live_swap` approves or declines a swap it proposes. These lead to real lineup moves on your league site: your Fantasy Hoops HQ browser extension or phone push makes them there. The connector itself never signs in to ESPN, Yahoo, Sleeper, Fantrax or CBS, and never proposes a trade on them.
 
 ## Installing
 

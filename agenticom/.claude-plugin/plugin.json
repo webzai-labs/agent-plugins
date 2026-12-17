@@ -1,7 +1,7 @@
 {
   "name": "agenticom-specs",
   "displayName": "Agenticom Specs",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Publish, read and share planning specs on agenticom: pages composed of the planning kit, versioned and reviewed in the open.",
   "author": {
     "name": "Amir Gabay",

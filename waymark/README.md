@@ -11,6 +11,17 @@ Connects your agent to [Waymark](https://waymarkroutes.com/), a site of publishe
 
 `search`, `fetch` and `read_published_route` need no account. `list_trips`, `get_trip`, `create_trip`, `update_trip`, `set_route` and `delete_trip` act on your Waymark account, so the first one opens Waymark's sign-in in your browser (OAuth 2.1 with PKCE). You sign in on the site and approve the client; the token goes straight back to the client. Nobody asks you to paste a token or a password.
 
+## What the tools can change
+
+The tools that write act as your signed-in Waymark account, and the group sees your username on them.
+
+- `create_trip` publishes a new shared trip as a public page on Waymark. `update_trip` edits it, and `set_route` replaces its day-by-day plan.
+- `delete_trip` deletes a trip you created, for everyone who has its link.
+- `ask_group`, `add_option`, `update_option`, `update_decision`, `answer_question`, `propose_route` and `add_feedback` post questions, options, answers, alternative routes and comments on a shared trip page that the group can see.
+- `report_gap` sends Waymark a note of a place or topic it does not cover yet, with the public links used. It holds no names or contact details.
+
+`set_route` and `delete_trip` ask you for a clear yes first. None of these tools sends email, pays or books.
+
 ## Installing
 
 | Client | How |
