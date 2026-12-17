@@ -1,7 +1,7 @@
 {
   "name": "agenticom-specs",
   "displayName": "Agenticom Specs",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Publish, read and share planning specs on agenticom: pages composed of the planning kit, versioned and reviewed in the open.",
   "author": {
     "name": "Amir Gabay",
@@ -17,6 +17,5 @@
     "design",
     "mcp"
   ],
-  "privacyPolicyUrl": "https://agenticom.app/privacy",
-  "icon": "./.claude-plugin/icon.png"
+  "privacyPolicyUrl": "https://agenticom.app/privacy"
 }

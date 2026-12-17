@@ -11,12 +11,14 @@
     {
       "name": "traileo-feedback",
       "source": "traileo",
-      "description": "Read and act on traileo feedback: recorded web-page observations with their evidence attached."
+      "description": "Read and act on traileo feedback: recorded web-page observations with their evidence attached.",
+      "logo": "https://raw.githubusercontent.com/webzai-labs/agent-plugins/main/chatgpt/traileo/assets/logo.png"
     },
     {
       "name": "agenticom-specs",
       "source": "agenticom",
-      "description": "Publish, read and share planning specs on agenticom."
+      "description": "Publish, read and share planning specs on agenticom.",
+      "logo": "https://raw.githubusercontent.com/webzai-labs/agent-plugins/main/chatgpt/agenticom/assets/logo.png"
     },
     {
       "name": "kosher-compass",
