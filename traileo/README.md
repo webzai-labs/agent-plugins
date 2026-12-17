@@ -18,32 +18,10 @@ The first call opens traileo's sign-in in your browser (OAuth 2.1 with PKCE). Yo
 traileo account and approve the client; the token goes straight back to the client. Nobody asks you
 to paste a token or a password.
 
-## Installing
+## Where it works
 
-Claude Code, from this repository:
-
-```text
-/plugin marketplace add webzai-labs/agent-plugins
-/plugin install traileo-feedback@webzai-labs
-```
-
-Claude on the web or desktop: Settings, Connectors, Add custom connector, `https://traileo.app/mcp`.
-
-Cursor: install from the Cursor marketplace, or add this server in the user's MCP settings file:
-
-```json
-{
-  "mcpServers": {
-    "traileo": {
-      "url": "https://traileo.app/mcp"
-    }
-  }
-}
-```
-
-ChatGPT: install the traileo plugin from the ChatGPT directory.
-
-Full guide, served by the server itself: <https://traileo.app/docs/connect>.
+Claude Code, Claude on the web and desktop, Cursor and ChatGPT. The full guide is served by the server
+itself: <https://traileo.app/docs/connect>.
 
 ## Support and privacy
 
