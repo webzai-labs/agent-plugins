@@ -20,8 +20,8 @@ One folder per product. Each folder is ONE plugin that three hosts read, each fr
 | `<product>/.claude-plugin/icon.png` | Claude's plugin directory | the listing icon (a copy of `assets/logo.png`) |
 | `<product>/.mcp.json` | Claude Code | the remote MCP server (`type: http`). No local command |
 | `<product>/.cursor-plugin/plugin.json` | Cursor | the Cursor manifest; the MCP server is declared inline |
-| `<product>/plugin.json` | ChatGPT (and any Agent Plugins host) | the portable manifest; ChatGPT's listing, review test cases and links are under `extensions["com.openai"]` |
-| `<product>/mcp.json` | ChatGPT | the remote MCP server (`type: streamable-http`), OAuth with dynamic client registration |
+| `chatgpt/<product>/plugin.json` | ChatGPT (and any Agent Plugins host) | the portable manifest; ChatGPT's listing, review test cases and links are under `extensions["com.openai"]` |
+| `chatgpt/<product>/mcp.json` | ChatGPT | the remote MCP server (`type: streamable-http`), OAuth with dynamic client registration. Kept outside `<product>/`: Claude's plugin directory refuses an `mcp.json` with an OAuth block from a non-Verified organization |
 | `<product>/skills/<product>/SKILL.md` | all three | a short onboarding skill: where to start, what to confirm first. It points at the server's own docs rather than copying them |
 | `<product>/assets/logo.png` | Cursor, ChatGPT | square logo (copied from the product's app icons). Claude's bundle icon is the same PNG at `.claude-plugin/icon.png` |
 | `.claude-plugin/marketplace.json`, `.cursor-plugin/marketplace.json` | Claude Code, Cursor | this folder as a marketplace listing both plugins |
@@ -32,7 +32,7 @@ token anywhere in these files.
 
 **Checked here:** `claude plugin validate` passes for both plugins and the marketplace; the Cursor manifests
 validate against `cursor/plugins`' published JSON schemas; `plugin.json` validates against the Agent Plugins
-1.0.0 schema. **Not checkable here:** `mcp.json` carries OpenAI's `extensions["com.openai"].auth` block, which
+1.0.0 schema. **Not checkable here:** `chatgpt/<product>/mcp.json` carries OpenAI's `extensions["com.openai"].auth` block, which
 the generic Agent Plugins schema does not allow, OpenAI's own scan is what judges it.
 
 ## What the servers already meet
@@ -104,7 +104,8 @@ In the OpenAI Platform dashboard (plugins), after **individual or business verif
    that product's **production** worker (traileo's worker is in Nir's Cloudflare account), then
    `https://<product>.app/.well-known/openai-apps-challenge` serves it. Setting a production var is Amir's.
 3. **Scan tools.** If the scan flags something, it is a server change: say what it flagged.
-4. Upload the package: a ZIP of the product folder (`plugin.json`, `mcp.json`, `skills/`, `assets/`, README,
+4. Upload the package: `scripts/chatgpt-package.sh <product>` writes `dist/<product>-chatgpt.zip`
+   (`chatgpt/<product>/plugin.json` and `mcp.json`, plus the product folder's `skills/`, `assets/`, README,
    LICENSE). Fill `review.demo_recording_url` first. Test credentials go in the dashboard's review form, never
    in the ZIP.
 5. If the dashboard shows the OAuth callback url it uses, nothing needs registering: dynamic registration
